@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack - Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN & SIGNUP PAGE -->
+<div class="auth-container" id="authPage">
+
+    <div class="auth-box">
+        <h1>🎓 EduTrack</h1>
+        <p class="auth-subtitle">Your Personal Student Portal</p>
+
+        <div class="auth-tabs">
+            <button id="loginTab" class="tab active">Login</button>
+            <button id="signupTab" class="tab">Sign Up</button>
+        </div>
+
+        <form id="loginForm">
+            <h2>Welcome Back!</h2>
+
+            <input type="email" id="loginEmail"
+                   placeholder="Email Address" required>
+
+            <input type="password" id="loginPassword"
+                   placeholder="Password" required>
+
+            <button type="submit" class="primary-btn">
+                Login
+            </button>
+        </form>
+
+        <form id="signupForm" class="hidden">
+            <h2>Create Account</h2>
+
+            <input type="text" id="signupName"
+                   placeholder="Full Name" required>
+
+            <input type="email" id="signupEmail"
+                   placeholder="Email Address" required>
+
+            <input type="password" id="signupPassword"
+                   placeholder="Create Password (min 6 characters)"
+                   minlength="6" required>
+
+            <button type="submit" class="primary-btn">
+                Create Account
+            </button>
+        </form>
+
+        <p id="authMessage" role="status"></p>
+    </div>
+
+</div>
+
+
+<!-- STUDENT DASHBOARD -->
+<div class="dashboard hidden" id="dashboardPage">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>🎓 EduTrack</h2>
+
+        <nav>
+            <a href="#overview" class="active">Dashboard</a>
+            <a href="#courses">My Courses</a>
+            <a href="#attendance">Attendance</a>
+            <a href="#assignments">Assignments</a>
+            <a href="#profile">My Profile</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">
+            Logout
+        </button>
+
+        <p class="sidebar-footer">© 2026 Sayan Panigrahi. All Rights Reserved.</p>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1 id="overview">Student Dashboard</h1>
+                <p>Welcome back! Manage your academic activities.</p>
+            </div>
+
+            <div class="header-actions">
+                <button id="themeBtn" class="theme-btn">
+                    🌙 Dark Mode
+                </button>
+
+                <div class="student">
+                    <img id="headerPhoto" class="avatar"
+                         src="https://placehold.co/100x100?text=SP"
+                         alt="Profile">
+
+                    <div>
+                        <strong id="headerName">Student</strong>
+                        <small>Student</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Courses</h3>
+                <h2 id="totalCourses">00</h2>
+                <p>Active courses</p>
+            </div>
+
+            <div class="card" id="attendance">
+                <h3>Attendance</h3>
+                <h2>85%</h2>
+                <p>Overall attendance</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Marks</h3>
+                <h2>78%</h2>
+                <p>Academic performance</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending Assignments</h3>
+                <h2 id="pendingCount">03</h2>
+                <p>Remaining tasks</p>
+            </div>
+
+        </section>
+
+
+        <!-- COURSES -->
+        <section class="section" id="courses">
+
+            <div class="section-heading">
+                <h2>My Courses</h2>
+                <button id="showCourseForm" class="primary-btn">
+                    + Add Course
+                </button>
+            </div>
+
+            <form id="courseForm" class="course-form hidden">
+
+                <input type="text" id="courseName"
+                       placeholder="Enter Course Name" required>
+
+                <input type="number" id="courseProgress"
+                       placeholder="Progress (%)"
+                       min="0" max="100" required>
+
+                <button type="submit" class="primary-btn">
+                    Save Course
+                </button>
+
+                <button type="button" id="cancelCourse"
+                        class="cancel-btn">
+                    Cancel
+                </button>
+
+            </form>
+
+            <div class="courses" id="courseList"></div>
+
+        </section>
+
+
+        <!-- ASSIGNMENTS -->
+        <section class="section" id="assignments">
+
+            <h2>Upcoming Assignments</h2>
+
+            <div class="assignment-list" id="assignmentList">
+
+                <div class="assignment">
+                    <span>JavaScript Project</span>
+                    <button class="complete-btn">Complete</button>
+                </div>
+
+                <div class="assignment">
+                    <span>Computer Networks</span>
+                    <button class="complete-btn">Complete</button>
+                </div>
+
+                <div class="assignment">
+                    <span>Digital Electronics</span>
+                    <button class="complete-btn">Complete</button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+        <section class="section" id="profile">
+
+            <h2>My Profile</h2>
+
+            <div class="profile-card">
+
+                <img id="profilePhoto"
+                     src="https://placehold.co/150x150?text=SP"
+                     alt="Student Profile">
+
+                <h3 id="profileName">Student Name</h3>
+                <p id="profileEmail">student@email.com</p>
+
+                <label for="photoInput" class="upload-btn">
+                    📷 Upload Profile Picture
+                </label>
+
+                <input type="file" id="photoInput"
+                       accept="image/png,image/jpeg,image/webp"
+                       hidden>
+
+            </div>
+
+        </section>
+
+
+        
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
